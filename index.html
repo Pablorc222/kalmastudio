@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalma Studio · Estética premium</title>
+<meta name="description" content="Kalma Studio by B&C: estética premium en Alhaurín de la Torre (Málaga). Uñas, manicura, pedicura y tratamientos faciales. Reserva tu momento online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: premium y en calma; poco ruido, mucho aire, detalle dorado fino.
+   IDEA: el sello dorado sobre negro de su logo, como una caja de joyería abierta sobre marfil.
+   PICTURE: huecos de foto enmarcados en arco y filete dorado, listos para sus trabajos.
+   COLOUR and TYPE: marfil dominante, negro carbón de apoyo, dorado de acento; Marcellus + Cormorant + Manrope.
+   LAYOUT: hero partido, servicios por pestañas, banda negra de filosofía, galería, reservas y ubicación. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f8f4ee,#151311);--bg2:light-dark(#efe8de,#1d1a17);--card:light-dark(#fffdf9,#221e1a);
+  --ink:light-dark(#1d1a17,#f3ece2);--soft:light-dark(#6d635a,#bdb2a5);--line:light-dark(#e2d7c7,#3a332c);
+  --gold:light-dark(#a8843c,#d4b06a);--gold2:#c9a75d;--black:#141210}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16.5px/1.65 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(44px,6.6vw,80px);letter-spacing:.01em}
+h2{font-size:clamp(34px,4.4vw,52px)}
+h3{font-size:26px}
+em{font:italic 300 1.08em "Cormorant Garamond",Georgia,serif;color:var(--gold)}
+p{margin:0}a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(56px,8vw,112px) max(5vw,18px)}
+.alt{background:var(--bg2)}
+.lead{color:var(--soft);max-width:58ch;margin-top:18px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 28px;border-radius:999px;text-decoration:none;font:500 15px Manrope,sans-serif;letter-spacing:.02em;cursor:pointer;border:1px solid var(--gold);transition:.25s}
+.btn.fill{background:var(--black);color:#f3e6cc;border-color:var(--black)}
+.btn.fill:hover{background:var(--gold);border-color:var(--gold);color:#fff}
+.btn.gold{background:linear-gradient(135deg,#d9bb78,#a8843c);border-color:transparent;color:#1a140c}
+.btn.gold:hover{filter:brightness(1.06)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{border-color:var(--ink)}
+.btn svg{width:18px;height:18px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px max(5vw,18px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.seal{width:48px;height:48px;border-radius:50%;background:var(--black);display:grid;place-items:center;color:var(--gold2);font:13px Marcellus,serif;letter-spacing:.04em;box-shadow:inset 0 0 0 2px #141210,inset 0 0 0 3px rgba(201,167,93,.6)}
+.brand b{display:block;font:400 19px/1 Marcellus,serif;letter-spacing:.12em}
+.brand small{font-size:12px;color:var(--soft);letter-spacing:.04em}
+.links{display:flex;gap:4px 24px;flex-wrap:wrap;align-items:center;font-size:14.5px}
+.links a{text-decoration:none;color:var(--soft);padding:10px 0}
+.links a:hover{color:var(--ink)}
+.links .btn{min-height:42px;padding:0 20px;color:#f3e6cc}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.kicker{display:flex;align-items:center;gap:12px;color:var(--gold);font-size:14.5px;margin-bottom:20px}
+.kicker:before{content:"";width:36px;height:1px;background:var(--gold)}
+.hero .lead{font-size:18px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.facts{display:flex;gap:30px;flex-wrap:wrap;margin-top:42px;padding-top:24px;border-top:1px solid var(--line);font-size:14.5px;color:var(--soft)}
+.facts b{display:block;font:400 19px Marcellus,serif;color:var(--ink)}
+
+/* huecos de foto */
+.ph{position:relative;display:grid;place-items:center;background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--line);overflow:hidden}
+.ph:before{content:"";position:absolute;inset:14px;border:1px solid var(--gold);opacity:.45}
+.ph-in{position:relative;display:grid;justify-items:center;gap:8px;text-align:center;padding:26px;color:var(--soft)}
+.ph-in svg{width:40px;height:40px;color:var(--gold);margin-bottom:4px}
+.ph-in b{font:400 clamp(20px,2.2vw,26px)/1.2 Marcellus,serif;color:var(--ink);text-wrap:balance}
+.ph-in small{font-size:13.5px}
+.art{position:relative;width:100%;max-width:540px;justify-self:center}
+.art .ph{aspect-ratio:4/5;border-radius:260px 260px 6px 6px}
+.art .ph:before{border-radius:246px 246px 2px 2px}
+.art .badge{position:absolute;left:-14px;bottom:36px;background:var(--black);color:#f3e6cc;border-radius:18px;padding:16px 20px;box-shadow:0 24px 50px -24px rgba(0,0,0,.5);max-width:230px}
+.badge b{display:block;font:400 21px Marcellus,serif;color:var(--gold2)}
+.badge small{font-size:13.5px;opacity:.85}
+
+/* servicios */
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:34px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.tab{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--soft);font:400 14.5px Manrope,sans-serif;cursor:pointer;transition:.2s}
+.tab:hover{color:var(--ink);border-color:var(--gold)}
+.tab[aria-selected=true]{background:var(--black);border-color:var(--black);color:#f3e6cc}
+.menu{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,60px);background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(24px,4vw,52px)}
+.menu-intro h3{font-size:clamp(30px,3.4vw,42px)}
+.menu-intro p{color:var(--soft);margin-top:14px}
+.menu-intro .btn{margin-top:26px}
+.items{list-style:none;margin:0;padding:0}
+.items li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;padding:18px 0;border-bottom:1px solid var(--line)}
+.items li:first-child{padding-top:0}.items li:last-child{border:0;padding-bottom:0}
+.items h4{margin:0;font:400 21px Marcellus,serif}
+.items span{font-size:13px;color:var(--gold);white-space:nowrap;align-self:center}
+.items p{grid-column:1/-1;color:var(--soft);font-size:15px}
+.fade{animation:in .45s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+
+/* filosofía (banda negra) */
+.dark{background:var(--black);color:#f3ece2}
+.dark .lead{color:#bdb2a5}
+.dark em{color:var(--gold2)}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:rgba(201,167,93,.25);border:1px solid rgba(201,167,93,.25);border-radius:24px;overflow:hidden;margin-top:44px}
+.pillars article{background:var(--black);padding:clamp(24px,3vw,38px)}
+.pillars i{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;border:1px solid rgba(201,167,93,.55);color:var(--gold2);margin-bottom:20px}
+.pillars i svg{width:22px;height:22px}
+.pillars h3{font-size:24px;color:#f3ece2}
+.pillars p{color:#bdb2a5;margin-top:10px;font-size:15.5px}
+.quote{text-align:center;margin-top:clamp(48px,6vw,80px)}
+.quote p{font:italic 300 clamp(30px,4vw,48px)/1.2 "Cormorant Garamond",serif;color:#f3ece2;text-wrap:balance}
+.quote small{display:block;margin-top:14px;color:var(--gold2);font-size:14px}
+
+/* galería */
+.gallery{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.gallery .ph{flex:0 0 clamp(220px,24vw,290px);aspect-ratio:4/5;scroll-snap-align:start;border-radius:20px}
+.gallery .ph:before{inset:10px;border-radius:12px}
+.gnav{display:flex;gap:10px}
+.round{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.round:hover{border-color:var(--gold)}
+.round svg{width:20px;height:20px}
+
+/* reservas */
+.book{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:center}
+.app{background:var(--black);color:#f3ece2;border-radius:30px;padding:clamp(26px,4vw,46px);position:relative;overflow:hidden}
+.app:after{content:"";position:absolute;right:-80px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(rgba(201,167,93,.3),transparent 65%)}
+.app h2{color:#f3ece2;position:relative}
+.app p{color:#bdb2a5;margin-top:14px;position:relative;max-width:46ch}
+.app ul{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px;position:relative}
+.app li{display:flex;gap:12px;align-items:center;color:#e5dccf}
+.app li svg{width:18px;height:18px;color:var(--gold2);flex:none}
+.app .cta{position:relative}
+.info{display:grid;gap:22px}
+.info div{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:start}
+.info i{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--gold)}
+.info i svg{width:20px;height:20px}
+.info b{display:block;font-weight:500}
+.info span{color:var(--soft);font-size:15.5px}
+.info a{color:var(--gold)}
+.mapph{aspect-ratio:16/10;border-radius:22px;margin-top:6px}
+.mapph:before{border-radius:14px}
+
+footer{background:var(--black);color:#f3ece2}
+footer .wrap{display:flex;justify-content:space-between;gap:22px;flex-wrap:wrap;align-items:center;padding:38px max(5vw,18px)}
+footer small{color:#bdb2a5;font-size:13.5px}
+footer .brand small{color:#bdb2a5}
+
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}
+.reveal.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.fade{animation:none}html{scroll-behavior:auto}}
+
+@media(max-width:900px){
+  .hero,.menu,.book{grid-template-columns:minmax(0,1fr)}
+  .pillars{grid-template-columns:minmax(0,1fr)}
+  .links a:not(.btn){display:none}
+  .art .badge{left:10px}
+}
+@media(max-width:600px){.brand small{display:none}.facts{gap:18px}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4M12 12.5v5M9.5 15h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-img" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="9" cy="10" r="1.8" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="m4 17 5-4.5 3.5 3 3-2.5 4.5 4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z M12 12.5a2.8 2.8 0 1 0 0-5.6 2.8 2.8 0 0 0 0 5.6Z" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-gem" viewBox="0 0 24 24"><path d="M6.5 4h11l3.5 5-9 11-9-11 3.5-5Zm-3.5 5h18M9 4l3 16 3-16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14Zm0 0 7-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  </defs>
+</svg>
+
+<nav aria-label="Principal">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="Kalma Studio, inicio">
+      <span class="seal">KS</span>
+      <span><b>KALMA STUDIO</b><small>by B&amp;C · Estética premium</small></span>
+    </a>
+    <div class="links">
+      <a href="#servicios">Servicios</a>
+      <a href="#filosofia">Filosofía</a>
+      <a href="#trabajos">Trabajos</a>
+      <a href="#visitanos">Visítanos</a>
+      <a class="btn fill js-book" href="#reservar">Reservar cita</a>
+    </div>
+  </div>
+</nav>
+
+<header id="inicio" class="band">
+  <div class="wrap hero">
+    <div>
+      <div class="kicker">Estética premium · Alhaurín de la Torre</div>
+      <h1>Te ayudamos a encontrar <em>la mejor versión de ti</em></h1>
+      <p class="lead">Uñas, manicura, pedicura y tratamientos faciales con mimo, técnica y acabados que duran. Un espacio tranquilo para que desconectes mientras nosotras nos ocupamos de ti.</p>
+      <div class="cta">
+        <a class="btn fill js-book" href="#reservar"><svg><use href="#i-cal"/></svg>Reserva tu momento</a>
+        <a class="btn ghost" href="#servicios">Ver servicios <svg><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="facts">
+        <div><b>Reserva online</b>Elige día y hora en un minuto</div>
+        <div><b>Av. Reyes Católicos, 79</b>Alhaurín de la Torre</div>
+      </div>
+    </div>
+    <div class="art">
+      <div class="ph" role="img" aria-label="Insertar imagen del estudio">
+        <div class="ph-in"><svg><use href="#i-img"/></svg><b>Insertar imagen de vuestro estudio</b><small>Cabina, recepción o un trabajo estrella · vertical</small></div>
+      </div>
+      <div class="badge"><b>Kalma Studio</b><small>Tu momento de calma, con resultados de estudio premium.</small></div>
+    </div>
+  </div>
+</header>
+
+<section id="servicios" class="band alt">
+  <div class="wrap">
+    <div class="head reveal">
+      <div>
+        <h2>Nuestros <em>servicios</em></h2>
+        <p class="lead">Elige una categoría. Puedes ver precios y huecos libres directamente al reservar.</p>
+      </div>
+    </div>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="menu reveal" id="menu" role="tabpanel"></div>
+  </div>
+</section>
+
+<section id="filosofia" class="band dark">
+  <div class="wrap">
+    <div class="reveal">
+      <h2 style="color:#f3ece2">Más que un servicio, <em>un momento para ti</em></h2>
+      <p class="lead">En Kalma cuidamos cada detalle: desde la higiene de nuestras herramientas hasta el último toque de brillo. Sin prisas, con atención personal y con productos profesionales.</p>
+    </div>
+    <div class="pillars reveal">
+      <article><i><svg><use href="#i-gem"/></svg></i><h3>Acabado premium</h3><p>Técnica cuidada y productos de calidad para unas uñas y una piel que lucen durante semanas.</p></article>
+      <article><i><svg><use href="#i-leaf"/></svg></i><h3>Calma de verdad</h3><p>Un espacio pensado para desconectar, con trato cercano y tiempo solo para ti.</p></article>
+      <article><i><svg><use href="#i-heart"/></svg></i><h3>Hecho a tu medida</h3><p>Escuchamos lo que buscas y te asesoramos en forma, color y tratamiento según tu estilo.</p></article>
+    </div>
+    <div class="quote reveal">
+      <p>«Reserva tu momento. Del resto nos encargamos nosotras.»</p>
+      <small>Kalma Studio by B&amp;C</small>
+    </div>
+  </div>
+</section>
+
+<section id="trabajos" class="band">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><h2>Nuestros <em>trabajos</em></h2><p class="lead">Cada diseño es único. Mira más en nuestro Instagram.</p></div>
+      <div class="gnav">
+        <button class="round" id="prev" aria-label="Anterior"><svg style="transform:scaleX(-1)"><use href="#i-arrow"/></svg></button>
+        <button class="round" id="next" aria-label="Siguiente"><svg><use href="#i-arrow"/></svg></button>
+      </div>
+    </div>
+    <div class="gallery" id="gallery" tabindex="0" aria-label="Galería de trabajos"></div>
+    <div class="cta"><a class="btn ghost" href="https://www.instagram.com/kalmastudio__/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>@kalmastudio__</a></div>
+  </div>
+</section>
+
+<section id="reservar" class="band alt">
+  <div class="wrap book">
+    <div class="app reveal">
+      <h2>Reserva tu <em>momento</em></h2>
+      <p>Pide cita online desde nuestra app, a cualquier hora y sin llamadas.</p>
+      <ul>
+        <li><svg><use href="#i-check"/></svg>Elige servicio, día y hora libre</li>
+        <li><svg><use href="#i-check"/></svg>Consulta y gestiona tus citas</li>
+        <li><svg><use href="#i-check"/></svg>Recibe recordatorios antes de tu cita</li>
+      </ul>
+      <div class="cta"><a class="btn gold js-book" href="#reservar"><svg><use href="#i-cal"/></svg>Reservar ahora</a></div>
+    </div>
+    <div id="visitanos" class="reveal">
+      <h2>Visítanos</h2>
+      <div class="info" style="margin-top:26px">
+        <div><i><svg><use href="#i-pin"/></svg></i><p><b>Dirección</b><span>Av. Reyes Católicos, 79 · 29130 Alhaurín de la Torre (Málaga)</span><br><a href="https://www.google.com/maps/search/?api=1&query=Av.+Reyes+Cat%C3%B3licos+79+Alhaur%C3%ADn+de+la+Torre" target="_blank" rel="noopener">Cómo llegar</a></p></div>
+        <div><i><svg><use href="#i-clock"/></svg></i><p><b>Horario</b><span>Consulta los huecos disponibles en nuestra app de reservas</span></p></div>
+        <div><i><svg><use href="#i-ig"/></svg></i><p><b>Instagram</b><span><a href="https://www.instagram.com/kalmastudio__/" target="_blank" rel="noopener">@kalmastudio__</a></span></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#inicio"><span class="seal">KS</span><span><b>KALMA STUDIO</b><small>by B&amp;C · Estética premium</small></span></a>
+    <small>© 2026 Kalma Studio · Av. Reyes Católicos, 79, Alhaurín de la Torre</small>
+  </div>
+</footer>
+
+<script>
+{
+  const BOOKING = "https://appkalmastudio.viday.es/inicio";
+  document.querySelectorAll(".js-book").forEach(a => { a.href = BOOKING; a.target = "_blank"; a.rel = "noopener"; });
+
+  const CATS = [
+    {name:"Manicura", title:"Manicura", text:"Manos cuidadas y uñas perfectas, del natural más elegante al diseño más atrevido.",
+     items:[["Manicura semipermanente","Color y brillo impecables que se mantienen durante semanas.","Más demandado"],
+            ["Uñas de gel","Estructura y alargamiento con un acabado natural y resistente.","Con relleno"],
+            ["Manicura rusa","Limpieza profunda de cutícula para un acabado de precisión.","Premium"],
+            ["Retirada y cuidado","Retirada segura y tratamiento para uñas naturales.","Mantenimiento"]]},
+    {name:"Nail art", title:"Nail art y diseños", text:"Francesas, efecto cromado, animal print, flores, piedras… Tráenos tu idea y la hacemos realidad.",
+     items:[["Francesa y baby boomer","Los clásicos que nunca fallan, con un toque actual.","Elegante"],
+            ["Diseños a mano","Detalles pintados uno a uno sobre tu manicura.","Personalizado"],
+            ["Decoración y piedras","Brillo y detalles para ocasiones especiales.","Extra"]]},
+    {name:"Pedicura", title:"Pedicura", text:"Pies cuidados y listos para lucir todo el año.",
+     items:[["Pedicura completa","Durezas, cutículas, hidratación y esmaltado.","Completa"],
+            ["Pedicura semipermanente","Color duradero para olvidarte durante semanas.","Duradera"]]},
+    {name:"Facial", title:"Tratamientos faciales", text:"Una piel limpia, hidratada y luminosa, para ella y para él.",
+     items:[["Higiene facial profunda","Limpieza, extracción, mascarilla e hidratación.","Para todos"],
+            ["Hidratación intensiva","Devuelve la luz y la jugosidad a pieles apagadas.","Tratamiento"],
+            ["Facial relax","Limpieza con masaje facial para desconectar del todo.","Relax"]]}
+  ];
+  const tabs = document.getElementById("tabs"), menu = document.getElementById("menu");
+  tabs.innerHTML = CATS.map((c,i)=>`<button class="tab" role="tab" data-i="${i}" aria-selected="${i===0}">${c.name}</button>`).join("");
+  const show = i => {
+    const c = CATS[i];
+    tabs.querySelectorAll(".tab").forEach((t,j)=>t.setAttribute("aria-selected", j===i));
+    menu.innerHTML = `<div class="menu-intro fade"><h3>${c.title}</h3><p>${c.text}</p>
+      <a class="btn fill" href="${BOOKING}" target="_blank" rel="noopener"><svg><use href="#i-cal"/></svg>Reservar ${c.name.toLowerCase()}</a></div>
+      <ul class="items fade">${c.items.map(([n,d,t])=>`<li><h4>${n}</h4><span>${t}</span><p>${d}</p></li>`).join("")}</ul>`;
+  };
+  tabs.addEventListener("click", e => { const b = e.target.closest(".tab"); if (b) show(+b.dataset.i); });
+  tabs.addEventListener("keydown", e => {
+    if (!["ArrowRight","ArrowLeft"].includes(e.key)) return;
+    const all = [...tabs.children], cur = all.indexOf(document.activeElement); if (cur < 0) return;
+    const n = (cur + (e.key==="ArrowRight"?1:-1) + all.length) % all.length; all[n].focus(); show(n);
+  });
+  show(0);
+
+  const G = ["Manicura semipermanente","Francesa","Nail art","Uñas de gel","Tonos otoño","Higiene facial"];
+  const gal = document.getElementById("gallery");
+  gal.innerHTML = G.map(t=>`<div class="ph"><div class="ph-in"><svg><use href="#i-img"/></svg><b>${t}</b><small>Insertar imagen</small></div></div>`).join("");
+  const step = d => { const f = gal.firstElementChild; gal.scrollBy({left:d*(f.offsetWidth+16), behavior:"smooth"}); };
+  document.getElementById("prev").addEventListener("click",()=>step(-1));
+  document.getElementById("next").addEventListener("click",()=>step(1));
+  gal.addEventListener("keydown", e => { if (e.key==="ArrowRight") step(1); if (e.key==="ArrowLeft") step(-1); });
+
+  const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add("on"); io.unobserve(x.target); } }), {threshold:.12});
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+}
+</script>
+</body>
+</html>
